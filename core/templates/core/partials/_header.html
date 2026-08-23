@@ -1,0 +1,119 @@
+<header
+    id="mainHeader"
+    class="main-header">
+    <nav
+        class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <!-- 
+            <a class="navbar-brand kesiris-logo" 
+            href="{% url 'core:home' %}">
+            <span class="logo-symbol">K</span>
+            <span class="logo-name">Kesiris</span>
+        </a>
+        LOGO -->
+        <a class="navbar-brand kesiris-logo" href="{% url 'core:home' %}">
+            
+        {% if site_settings and site_settings.logo %}
+            <img
+            src="{{ site_settings.logo.url }}"
+            alt="{{ site_settings.company_name }}"
+            class="site-logo">
+        {% else %}
+
+        <span class="logo-symbol">
+            K
+        </span>
+
+        {% endif %}
+
+
+    <span class="logo-name">
+
+        {% if site_settings %}
+            {{ site_settings.company_name }}
+        {% else %}
+            Kesiris
+        {% endif %}
+
+    </span>
+
+</a>
+
+            <!-- MOBILE BUTTON -->
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <!-- NAVIGATION -->
+
+            <div
+                class="collapse navbar-collapse"
+                id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link active"
+                            href="{% url 'core:home' %}">
+                            Accueil
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="#activities">
+                            Nos activites
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link"
+                            href="#services">
+                            Services
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item"><a
+                            class="nav-link"
+                            href="#about">
+                            ? propos
+                        </a>
+                    </li>
+
+
+                    <li class="nav-item ms-lg-3">
+                        <a
+                            href="#contact"
+                            class="btn btn-dark px-4"
+                        >
+                            Nous contacter
+                        </a>
+
+                    </li>
+
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>

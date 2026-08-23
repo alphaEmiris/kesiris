@@ -1,0 +1,34 @@
+# Environnements virtuels
+.venv/
+venv/
+projet_kesiris_venv/
+
+# Fichiers Python compiles
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Base de donnees locale de developpement
+*.sqlite3
+
+# Fichiers d'environnement (secrets, mots de passe)
+.env
+.env.*
+
+# Fichiers medias uploades par les utilisateurs (geres par le serveur en production)
+media/
+
+# Fichiers statiques collectes (geres par WhiteNoise/collectstatic)
+staticfiles/
+
+# IDE et editeurs de code
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Journaux (Logs)
+*.log
+
+# Dossier .git (au cas ou, mais gere automatiquement par Git)
+.git/

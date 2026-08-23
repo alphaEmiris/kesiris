@@ -1,0 +1,223 @@
+<footer class="kesiris-footer">
+
+    <div class="container">
+
+        <div class="row gy-5">
+
+
+            <!-- BRAND -->
+
+            <div class="col-lg-4">
+
+                <div class="footer-brand">
+
+                    <div class="footer-logo">
+                        K
+                    </div>
+
+                    <h3> {{ site_settings.company_name|default:"Kesiris" }}</h3>
+
+                </div>
+
+
+                <p class="footer-description">
+
+                    Construire aujourd'hui les entreprises,
+                    technologies et solutions qui faconnent
+                    l'Afrique de demain.
+
+                </p>
+
+
+                <div class="social-links">
+
+                    {% if site_settings.facebook %}
+                    <a
+                        href="{{ site_settings.facebook }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    {% endif %}
+                    {% if site_settings.youtube %}
+                    <a
+                        href="{{ site_settings.youtube }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                    {% endif %}
+                    {% if site_settings.instagram %}
+                    <a
+                        href="{{ site_settings.instagram }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    {% endif %}
+                    {% if site_settings.linkedin %}
+                    <a
+                        href="{{ site_settings.linkedin }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="bi bi-tiktok"></i>
+                    </a>
+                    {% endif %}
+                    {% if site_settings.twitter %}
+                    <a
+                        href="{{ site_settings.twitter }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="bi bi-twitter"></i>
+                    </a>
+                    {% endif %} 
+                                    
+
+
+                </div>
+
+            </div>
+
+
+            <!-- ENTREPRISE -->
+
+            <div class="col-6 col-lg-2">
+
+                <h5>
+                    {{ site_settings.company_name|default:"Kesiris" }}
+                </h5>
+
+                <ul>
+
+                    <li>
+                        <a href="#about">
+                            ? propos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Notre vision
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Nos activites
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Actualites
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SERVICES -->
+
+            <div class="col-6 col-lg-3">
+
+                <h5>
+                    Solutions
+                </h5>
+
+                <ul>
+
+                    <li>
+                        <a href="#">
+                            Developpement web
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Intelligence artificielle
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            SaaS
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Marketing digital
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="col-lg-3">
+
+                <h5>
+                    Contact
+                </h5>
+
+                <ul>
+
+                    <li>
+                        <i class="bi bi-geo-alt me-2"></i>
+                        {{ site_settings.address }}
+                    </li>
+
+                    <li>
+                        <i class="bi bi-envelope me-2"></i>
+                        {{ site_settings.email }}
+                    </li>
+                    <li>
+                        <i class="bi bi-telephone-fill me-2"></i>
+                    {{ site_settings.phone }}
+                </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <hr class="footer-divider">
+
+
+        <div
+            class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-3"
+        >
+
+            <p>
+                ? {% now "Y" %} Kesiris. Tous droits reserves.
+            </p>
+
+            <div>
+
+                <a href="#">
+                    Confidentialite
+                </a>
+
+                <a href="#">
+                    Conditions
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
