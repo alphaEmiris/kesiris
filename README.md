@@ -189,7 +189,13 @@ erDiagram
 
 | URL | Nom | Description |
 | --- | --- | --- |
-| `/` | `core:home` | Page d'accueil publique affichant les marques, services et produits mis en avant. |
+| `/` | `core:home` | Page d'accueil publique (full-bleed) affichant les marques, services et produits mis en avant. |
+| `/produits/` | `products:list` | Catalogue paginé des produits actifs. |
+| `/produits/<slug>/` | `products:detail` | Fiche détaillée d'un produit actif (404 si inactif). |
+| `/services/` | `services:list` | Catalogue paginé des services actifs. |
+| `/services/<slug>/` | `services:detail` | Fiche détaillée d'un service actif (404 si inactif). |
+| `/ecosysteme/` | `brands:list` | Catalogue paginé des marques et activités actives. |
+| `/ecosysteme/<slug>/` | `brands:detail` | Fiche détaillée d'une marque active avec ses produits et services. |
 | `/admin/` | `admin:index` | Interface d'administration Django. |
 | `/media/...` | — | Fichiers médias uploadés (servis automatiquement par Django uniquement lorsque `DEBUG=True`). |
 
@@ -343,13 +349,13 @@ docker exec -it kesiris python manage.py createsuperuser
 ## État d'avancement et roadmap
 
 ### En place
-- Architecture modulaire 5 applications (`core`, `brands`, `services`, `products`, `pages`) et migrations initiales.
+- Architecture modulaire 5 applications (`core`, `brands`, `services`, `products`, `pages`) et migrations (`products.0002_product_status`).
 - Administration Django complète pour l'ensemble des modèles.
-- Page d'accueil responsive alimentée dynamiquement par la base de données.
+- Page d'accueil et pages catalogue/détail (`products`, `services`, `brands`) en layout full-width mobile-first.
 - Configuration Docker + Gunicorn + WhiteNoise + PostgreSQL pour déploiement cloud/Coolify.
 
 ### Évolutions prévues
-- [ ] Vues et pages de détail / catalogue pour `brands`, `services` et `products`.
+- [x] Vues et pages de détail / catalogue pour `brands`, `services` et `products`.
 - [ ] Vue et routage dynamique des pages personnalisées (`pages.CustomPage`) avec gestion sécurisée du rendu.
 - [ ] Pages légales (Confidentialité, Conditions) et formulaire de contact connecté à la configuration SMTP.
 - [ ] Suite de tests automatisés (`tests.py`) pour les modèles, vues et context processors.

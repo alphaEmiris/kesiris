@@ -1,0 +1,131 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+    L'Écosystème — {{ site_settings.company_name|default:"Kesiris" }}
+{% endblock %}
+
+{% block meta_description %}
+    Découvrez toutes les marques, entreprises et initiatives qui composent l'écosystème {{ site_settings.company_name|default:"Kesiris" }}.
+{% endblock %}
+
+{% block content %}
+<header class="catalog-hero">
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+    <div class="container-full">
+        <a href="{% url 'core:home' %}" class="back-link">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <span>Retour à l'accueil</span>
+        </a>
+
+        <div class="catalog-header-content" data-animate>
+            <span class="section-eyebrow">L'Écosystème</span>
+            <h1 class="catalog-title">Nos marques et activités</h1>
+            <p class="catalog-subtitle">
+                Kesiris rassemble des entreprises, marques technologiques et initiatives complémentaires au service de la transformation digitale en Afrique.
+            </p>
+        </div>
+    </div>
+</header>
+
+<section class="section-block catalog-section" aria-label="Liste des marques et activités">
+    <div class="container-full">
+        <div class="brands-grid">
+            {% for brand in brands %}
+                <article
+                    class="brand-card"
+                    data-animate
+                    style="--index: {{ forloop.counter0 }};"
+                >
+                    <div class="brand-card-header">
+                        {% if brand.logo %}
+                            <img
+                                src="{{ brand.logo.url }}"
+                                alt="{{ brand.name }}"
+                                class="brand-logo-img"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <span class="brand-icon-box" aria-hidden="true">
+                                <i class="{{ brand.icon|default:'bi bi-building' }}"></i>
+                            </span>
+                        {% endif %}
+
+                        {% if brand.category %}
+                            <span class="card-kicker">{{ brand.category.name }}</span>
+                        {% endif %}
+                    </div>
+
+                    <h2 class="brand-title">
+                        <a href="{% url 'brands:detail' brand.slug %}">{{ brand.name }}</a>
+                    </h2>
+
+                    {% if brand.short_description or brand.tagline %}
+                        <p class="brand-desc">
+                            {{ brand.short_description|default:brand.tagline }}
+                        </p>
+                    {% endif %}
+
+                    <div class="product-card-footer">
+                        <a
+                            href="{% url 'brands:detail' brand.slug %}"
+                            class="card-cta-link"
+                            aria-label="Découvrir {{ brand.name }}"
+                        >
+                            <span>Découvrir</span>
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+
+                        {% if brand.website_url %}
+                            <a
+                                href="{{ brand.website_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-kesiris btn-kesiris--ghost btn-kesiris--sm"
+                                aria-label="Visiter le site web de {{ brand.name }} (nouvel onglet)"
+                            >
+                                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state-card" data-animate>
+                    <i class="bi bi-buildings empty-state-icon" aria-hidden="true"></i>
+                    <h2>Aucune marque ou activité pour le moment.</h2>
+                    <p>Les entités et initiatives de l'écosystème Kesiris seront affichées ici dès leur publication.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if is_paginated %}
+            <nav class="pagination-nav" aria-label="Pagination de l'écosystème">
+                {% if page_obj.has_previous %}
+                    <a
+                        href="?page={{ page_obj.previous_page_number }}"
+                        class="btn-kesiris btn-kesiris--secondary btn-kesiris--sm"
+                        aria-label="Page précédente"
+                    >
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        <span>Précédent</span>
+                    </a>
+                {% endif %}
+
+                <span class="pagination-info">
+                    Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a
+                        href="?page={{ page_obj.next_page_number }}"
+                        class="btn-kesiris btn-kesiris--secondary btn-kesiris--sm"
+                        aria-label="Page suivante"
+                    >
+                        <span>Suivant</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

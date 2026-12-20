@@ -1,13 +1,10 @@
-{% url 'core:home' as home_url %}
-{% url 'products:list' as products_list_url %}
-{% with products_href=products_list_url|default:'/produits/' %}
 <footer class="site-footer">
-    <div class="container">
+    <div class="container-full footer-inner">
         <div class="footer-top">
             <!-- Identité & Coordonnées -->
             <div class="footer-brand-col">
                 <a
-                    href="{{ home_url }}"
+                    href="{% url 'core:home' %}"
                     class="brand-link"
                     aria-label="{{ site_settings.company_name|default:'Kesiris' }} — Accueil"
                 >
@@ -132,20 +129,19 @@
                     <h2 class="footer-heading">Produits</h2>
                     <ul class="footer-list">
                         {% for product in footer_products|slice:":5" %}
-                            {% url 'products:detail' product.slug as product_detail_url %}
                             <li>
                                 <a
-                                    href="{% if product.website_url %}{{ product.website_url }}{% elif product_detail_url %}{{ product_detail_url }}{% elif product.cta_url %}{{ product.cta_url }}{% else %}/produits/{{ product.slug }}/{% endif %}"
+                                    href="{% if product.website_url %}{{ product.website_url }}{% else %}{% url 'products:detail' product.slug %}{% endif %}"
                                     {% if product.website_url %}target="_blank" rel="noopener noreferrer"{% endif %}
                                 >
                                     {{ product.name }}
                                 </a>
                             </li>
                         {% empty %}
-                            <li><a href="{{ products_href }}">Catalogue SaaS</a></li>
+                            <li><a href="{% url 'products:list' %}">Catalogue SaaS</a></li>
                         {% endfor %}
                         <li>
-                            <a href="{{ products_href }}" class="footer-link-accent">
+                            <a href="{% url 'products:list' %}" class="footer-link-accent">
                                 Voir tous les produits
                                 <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
                             </a>
@@ -160,17 +156,22 @@
                         {% for service in footer_services|slice:":5" %}
                             <li>
                                 <a
-                                    href="{% if service.cta_url %}{{ service.cta_url }}{% else %}{{ home_url }}#services{% endif %}"
+                                    href="{% if service.cta_url %}{{ service.cta_url }}{% else %}{% url 'services:detail' service.slug %}{% endif %}"
                                     {% if service.cta_url %}target="_blank" rel="noopener noreferrer"{% endif %}
                                 >
                                     {{ service.name }}
                                 </a>
                             </li>
                         {% empty %}
-                            <li><a href="{{ home_url }}#services">Développement sur mesure</a></li>
-                            <li><a href="{{ home_url }}#services">Automatisation & IA</a></li>
-                            <li><a href="{{ home_url }}#services">Accompagnement digital</a></li>
+                            <li><a href="{% url 'services:list' %}">Développement sur mesure</a></li>
+                            <li><a href="{% url 'services:list' %}">Automatisation &amp; IA</a></li>
                         {% endfor %}
+                        <li>
+                            <a href="{% url 'services:list' %}" class="footer-link-accent">
+                                Voir tous les services
+                                <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+                            </a>
+                        </li>
                     </ul>
                 </div>
 
@@ -178,10 +179,10 @@
                 <div class="footer-col">
                     <h2 class="footer-heading">Entreprise</h2>
                     <ul class="footer-list">
-                        <li><a href="{{ home_url }}#ecosystem">Écosystème</a></li>
-                        <li><a href="{{ home_url }}#why-kesiris">Pourquoi Kesiris</a></li>
+                        <li><a href="{% url 'brands:list' %}">Écosystème</a></li>
+                        <li><a href="{% url 'core:home' %}#why-kesiris">Pourquoi Kesiris</a></li>
                         <li><a href="https://compte.kesiris.com/login">Compte Kesiris (SSO)</a></li>
-                        <li><a href="{{ home_url }}#contact">Contact</a></li>
+                        <li><a href="{% url 'core:home' %}#contact">Contact</a></li>
                     </ul>
                 </div>
 
@@ -192,14 +193,14 @@
                         {% for page in footer_pages %}
                             {% url 'pages:detail' page.slug as page_detail_url %}
                             <li>
-                                <a href="{% if page_detail_url %}{{ page_detail_url }}{% else %}/pages/{{ page.slug }}/{% endif %}">
+                                <a href="{% if page_detail_url %}{{ page_detail_url }}{% else %}{% url 'core:home' %}#contact{% endif %}">
                                     {{ page.title }}
                                 </a>
                             </li>
                         {% empty %}
-                            <li><a href="{{ home_url }}#contact">Politique de confidentialité</a></li>
-                            <li><a href="{{ home_url }}#contact">Conditions d'utilisation</a></li>
-                            <li><a href="{{ home_url }}#contact">Mentions légales</a></li>
+                            <li><a href="{% url 'core:home' %}#contact">Politique de confidentialité</a></li>
+                            <li><a href="{% url 'core:home' %}#contact">Conditions d'utilisation</a></li>
+                            <li><a href="{% url 'core:home' %}#contact">Mentions légales</a></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -217,4 +218,3 @@
         </div>
     </div>
 </footer>
-{% endwith %}

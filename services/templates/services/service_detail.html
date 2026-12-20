@@ -1,0 +1,195 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+    {{ service.name }} — Services {{ site_settings.company_name|default:"Kesiris" }}
+{% endblock %}
+
+{% block meta_description %}
+    {% if service.short_description %}{{ service.short_description|truncatechars:160 }}{% else %}{{ service.description|truncatechars:160 }}{% endif %}
+{% endblock %}
+
+{% block content %}
+<header class="catalog-hero">
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+    <div class="container-full">
+        <a href="{% url 'services:list' %}" class="back-link">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <span>Tous les services</span>
+        </a>
+
+        <div class="detail-hero-grid" data-animate>
+            <div class="detail-hero-main">
+                <div class="detail-badges">
+                    {% if service.category %}
+                        <span class="card-kicker">{{ service.category.name }}</span>
+                    {% endif %}
+                    {% if service.price_text %}
+                        <span class="service-price-pill">
+                            <i class="bi bi-tag" aria-hidden="true"></i>
+                            {{ service.price_text }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <h1 class="catalog-title">{{ service.name }}</h1>
+
+                {% if service.tagline %}
+                    <p class="detail-tagline">{{ service.tagline }}</p>
+                {% endif %}
+
+                {% if service.short_description %}
+                    <p class="catalog-subtitle">{{ service.short_description }}</p>
+                {% endif %}
+
+                <div class="detail-actions">
+                    {% if service.cta_url %}
+                        <a
+                            href="{{ service.cta_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-kesiris btn-kesiris--primary btn-kesiris--lg"
+                        >
+                            <span>{{ service.cta_text|default:"Démarrer ce service" }}</span>
+                            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                    {% elif site_settings and site_settings.phone and whatsapp_phone %}
+                        <a
+                            href="https://wa.me/{{ whatsapp_phone }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-kesiris btn-kesiris--primary btn-kesiris--lg"
+                            aria-label="Discuter du service {{ service.name }} sur WhatsApp"
+                        >
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                            <span>{{ service.cta_text|default:"Parler à un expert" }}</span>
+                        </a>
+                    {% else %}
+                        <a
+                            href="{% url 'core:home' %}#contact"
+                            class="btn-kesiris btn-kesiris--primary btn-kesiris--lg"
+                        >
+                            <span>{{ service.cta_text|default:"Nous contacter" }}</span>
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+
+                    <a
+                        href="https://compte.kesiris.com/login"
+                        class="btn-kesiris btn-kesiris--secondary btn-kesiris--lg"
+                    >
+                        <span>Espace client SSO</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="detail-hero-media">
+                {% if service.image %}
+                    <img
+                        src="{{ service.image.url }}"
+                        alt="{{ service.name }}"
+                        class="detail-cover-img"
+                    >
+                {% else %}
+                    <div class="detail-media-card" aria-hidden="true">
+                        <div class="service-visual-icon">
+                            <i class="{{ service.icon|default:'bi bi-layers' }}"></i>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section-block detail-section">
+    <div class="container-full">
+        <div class="detail-body-grid">
+            <div class="detail-description-card" data-animate>
+                <h2 class="detail-section-heading">Détails de l'accompagnement</h2>
+                {% if service.description %}
+                    <div class="detail-prose">
+                        {{ service.description|linebreaks }}
+                    </div>
+                {% elif service.short_description %}
+                    <div class="detail-prose">
+                        <p>{{ service.short_description }}</p>
+                    </div>
+                {% else %}
+                    <p class="section-lead">Contactez notre équipe pour recevoir le périmètre complet de cette prestation.</p>
+                {% endif %}
+            </div>
+
+            <aside class="detail-meta-card" data-animate style="--index: 1;" aria-label="Informations service">
+                <h2 class="detail-section-heading">En résumé</h2>
+                <dl class="detail-meta-list">
+                    {% if service.price_text %}
+                        <div>
+                            <dt>Tarification</dt>
+                            <dd>{{ service.price_text }}</dd>
+                        </div>
+                    {% endif %}
+                    {% if service.category %}
+                        <div>
+                            <dt>Catégorie</dt>
+                            <dd>{{ service.category.name }}</dd>
+                        </div>
+                    {% endif %}
+                    {% if service.brand %}
+                        <div>
+                            <dt>Marque</dt>
+                            <dd>
+                                {% if service.brand.is_active %}
+                                    <a href="{% url 'brands:detail' service.brand.slug %}" class="card-cta-link">
+                                        {{ service.brand.name }}
+                                    </a>
+                                {% else %}
+                                    {{ service.brand.name }}
+                                {% endif %}
+                            </dd>
+                        </div>
+                    {% endif %}
+                    <div>
+                        <dt>Support</dt>
+                        <dd>Équipe locale — réponse &lt; 24h</dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
+
+        {% if related_services %}
+            <div class="detail-related">
+                <div class="section-header" data-animate>
+                    <span class="section-eyebrow">Autres expertises</span>
+                    <h2 class="section-title">Services complémentaires</h2>
+                </div>
+                <div class="services-grid">
+                    {% for item in related_services %}
+                        <article class="product-card" data-animate style="--index: {{ forloop.counter0 }};">
+                            <div class="product-card-top">
+                                <div class="product-icon-wrap">
+                                    <span class="product-icon-fallback" aria-hidden="true">
+                                        <i class="{{ item.icon|default:'bi bi-layers' }}"></i>
+                                    </span>
+                                </div>
+                                {% if item.price_text %}
+                                    <span class="service-price-pill">{{ item.price_text }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="product-card-body">
+                                <h3 class="product-title">{{ item.name }}</h3>
+                                <p class="product-promise">{{ item.short_description|default:item.description|truncatechars:95 }}</p>
+                            </div>
+                            <div class="product-card-footer">
+                                <a href="{% url 'services:detail' item.slug %}" class="card-cta-link">
+                                    <span>Découvrir</span>
+                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

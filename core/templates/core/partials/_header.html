@@ -1,12 +1,9 @@
-{% url 'core:home' as home_url %}
-{% url 'products:list' as products_list_url %}
-{% with products_href=products_list_url|default:'/produits/' %}
 <header id="mainHeader" class="site-header">
-    <nav class="site-nav container" aria-label="Navigation principale">
+    <nav class="site-nav container-full" aria-label="Navigation principale">
         <!-- Logo -->
         <a
             class="brand-link"
-            href="{{ home_url }}"
+            href="{% url 'core:home' %}"
             aria-label="{{ site_settings.company_name|default:'Kesiris' }} — Retour à l'accueil"
         >
             {% if site_settings and site_settings.logo %}
@@ -46,9 +43,8 @@
                 >
                     <div class="nav-dropdown-list">
                         {% for product in nav_products %}
-                            {% url 'products:detail' product.slug as product_detail_url %}
                             <a
-                                href="{% if product.website_url %}{{ product.website_url }}{% elif product_detail_url %}{{ product_detail_url }}{% elif product.cta_url %}{{ product.cta_url }}{% else %}/produits/{{ product.slug }}/{% endif %}"
+                                href="{% if product.website_url %}{{ product.website_url }}{% else %}{% url 'products:detail' product.slug %}{% endif %}"
                                 class="nav-dropdown-item"
                                 {% if product.website_url %}target="_blank" rel="noopener noreferrer"{% endif %}
                             >
@@ -82,12 +78,12 @@
                                 </span>
                             </a>
                         {% empty %}
-                            <a href="{{ home_url }}#products" class="nav-dropdown-item">
+                            <a href="{% url 'products:list' %}" class="nav-dropdown-item">
                                 <span class="nav-dropdown-icon" aria-hidden="true">
                                     <i class="bi bi-grid"></i>
                                 </span>
                                 <span class="nav-dropdown-meta">
-                                    <span class="nav-dropdown-title">Catalogue en cours</span>
+                                    <span class="nav-dropdown-title">Catalogue produits</span>
                                     <span class="nav-dropdown-desc">Nos solutions SaaS arrivent bientôt.</span>
                                 </span>
                             </a>
@@ -95,7 +91,7 @@
                     </div>
 
                     <div class="nav-dropdown-footer">
-                        <a href="{{ products_href }}" class="nav-dropdown-all">
+                        <a href="{% url 'products:list' %}" class="nav-dropdown-all">
                             Découvrir tous les produits
                             <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
@@ -104,13 +100,13 @@
             </li>
 
             <li>
-                <a class="nav-link-item" href="{{ home_url }}#services">Services</a>
+                <a class="nav-link-item" href="{% url 'services:list' %}">Services</a>
             </li>
             <li>
-                <a class="nav-link-item" href="{{ home_url }}#ecosystem">Écosystème</a>
+                <a class="nav-link-item" href="{% url 'brands:list' %}">Écosystème</a>
             </li>
             <li>
-                <a class="nav-link-item" href="{{ home_url }}#contact">Contact</a>
+                <a class="nav-link-item" href="{% url 'core:home' %}#contact">Contact</a>
             </li>
         </ul>
 
@@ -123,7 +119,7 @@
                 Connexion
             </a>
             <a
-                href="{{ products_href }}"
+                href="{% url 'products:list' %}"
                 class="btn-kesiris btn-kesiris--primary btn-kesiris--sm"
             >
                 Découvrir les outils
@@ -155,10 +151,10 @@
     aria-label="Menu de navigation mobile"
     aria-hidden="true"
 >
-    <div class="mobile-drawer-header container">
+    <div class="mobile-drawer-header container-full">
         <a
             class="brand-link"
-            href="{{ home_url }}"
+            href="{% url 'core:home' %}"
             data-drawer-close
             aria-label="{{ site_settings.company_name|default:'Kesiris' }} — Accueil"
         >
@@ -188,21 +184,20 @@
         </button>
     </div>
 
-    <div class="mobile-drawer-body container">
+    <div class="mobile-drawer-body container-full">
         <nav aria-label="Navigation mobile">
             <ul class="mobile-nav-list">
                 <li>
-                    <a href="{{ products_href }}" class="mobile-nav-link" data-drawer-close>
+                    <a href="{% url 'products:list' %}" class="mobile-nav-link" data-drawer-close>
                         <span>Produits</span>
                         <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                     {% if nav_products %}
                         <ul class="mobile-sublist">
                             {% for product in nav_products %}
-                                {% url 'products:detail' product.slug as product_detail_url %}
                                 <li>
                                     <a
-                                        href="{% if product.website_url %}{{ product.website_url }}{% elif product_detail_url %}{{ product_detail_url }}{% elif product.cta_url %}{{ product.cta_url }}{% else %}/produits/{{ product.slug }}/{% endif %}"
+                                        href="{% if product.website_url %}{{ product.website_url }}{% else %}{% url 'products:detail' product.slug %}{% endif %}"
                                         class="mobile-sublink"
                                         data-drawer-close
                                         {% if product.website_url %}target="_blank" rel="noopener noreferrer"{% endif %}
@@ -218,19 +213,19 @@
                     {% endif %}
                 </li>
                 <li>
-                    <a href="{{ home_url }}#services" class="mobile-nav-link" data-drawer-close>
+                    <a href="{% url 'services:list' %}" class="mobile-nav-link" data-drawer-close>
                         <span>Services</span>
                         <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ home_url }}#ecosystem" class="mobile-nav-link" data-drawer-close>
+                    <a href="{% url 'brands:list' %}" class="mobile-nav-link" data-drawer-close>
                         <span>Écosystème</span>
                         <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ home_url }}#contact" class="mobile-nav-link" data-drawer-close>
+                    <a href="{% url 'core:home' %}#contact" class="mobile-nav-link" data-drawer-close>
                         <span>Contact</span>
                         <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
@@ -247,7 +242,7 @@
                 Connexion à compte.kesiris.com
             </a>
             <a
-                href="{{ products_href }}"
+                href="{% url 'products:list' %}"
                 class="btn-kesiris btn-kesiris--primary btn-kesiris--full"
                 data-drawer-close
             >
@@ -257,4 +252,3 @@
         </div>
     </div>
 </div>
-{% endwith %}

@@ -1,0 +1,137 @@
+{% extends "core/base.html" %}
+
+{% block title %}
+    Nos Services — {{ site_settings.company_name|default:"Kesiris" }}
+{% endblock %}
+
+{% block meta_description %}
+    Explorez les services d'accompagnement, développement sur mesure, automatisation et ingénierie digitale de {{ site_settings.company_name|default:"Kesiris" }}.
+{% endblock %}
+
+{% block content %}
+<header class="catalog-hero">
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+    <div class="container-full">
+        <a href="{% url 'core:home' %}" class="back-link">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <span>Retour à l'accueil</span>
+        </a>
+
+        <div class="catalog-header-content" data-animate>
+            <span class="section-eyebrow">Services &amp; Accompagnement</span>
+            <h1 class="catalog-title">Nos services sur mesure</h1>
+            <p class="catalog-subtitle">
+                De la stratégie produit au déploiement cloud, notre équipe conçoit et intègre des plateformes numériques performantes adaptées aux entreprises africaines.
+            </p>
+        </div>
+    </div>
+</header>
+
+<section class="section-block catalog-section" aria-label="Liste des services">
+    <div class="container-full">
+        <div class="services-grid">
+            {% for service in services %}
+                <article
+                    class="product-card"
+                    data-animate
+                    style="--index: {{ forloop.counter0 }};"
+                >
+                    <div class="product-card-top">
+                        <div class="product-icon-wrap">
+                            {% if service.image %}
+                                <img
+                                    src="{{ service.image.url }}"
+                                    alt="{{ service.name }}"
+                                    class="product-logo-img"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <span class="product-icon-fallback" aria-hidden="true">
+                                    <i class="{{ service.icon|default:'bi bi-layers' }}"></i>
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        {% if service.price_text %}
+                            <span class="service-price-pill">{{ service.price_text }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="product-card-body">
+                        <div class="card-meta-tags">
+                            {% if service.category %}
+                                <span class="card-kicker">{{ service.category.name }}</span>
+                            {% endif %}
+                            {% if service.brand %}
+                                {% if service.category %}<span class="card-kicker-sep" aria-hidden="true">•</span>{% endif %}
+                                <span class="card-kicker-muted">{{ service.brand.name }}</span>
+                            {% endif %}
+                        </div>
+
+                        <h2 class="product-title">
+                            <a href="{% url 'services:detail' service.slug %}">{{ service.name }}</a>
+                        </h2>
+
+                        <p class="product-promise">
+                            {% if service.short_description %}
+                                {{ service.short_description }}
+                            {% elif service.tagline %}
+                                {{ service.tagline }}
+                            {% else %}
+                                {{ service.description|truncatechars:120 }}
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="product-card-footer">
+                        <a
+                            href="{% url 'services:detail' service.slug %}"
+                            class="card-cta-link"
+                            aria-label="Découvrir le service {{ service.name }}"
+                        >
+                            <span>{{ service.cta_text|default:"En savoir plus" }}</span>
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state-card" data-animate>
+                    <i class="bi bi-tools empty-state-icon" aria-hidden="true"></i>
+                    <h2>Aucun service pour le moment.</h2>
+                    <p>Nos prestations d'accompagnement et de développement apparaîtront ici dès leur publication.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if is_paginated %}
+            <nav class="pagination-nav" aria-label="Pagination des services">
+                {% if page_obj.has_previous %}
+                    <a
+                        href="?page={{ page_obj.previous_page_number }}"
+                        class="btn-kesiris btn-kesiris--secondary btn-kesiris--sm"
+                        aria-label="Page précédente"
+                    >
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        <span>Précédent</span>
+                    </a>
+                {% endif %}
+
+                <span class="pagination-info">
+                    Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a
+                        href="?page={{ page_obj.next_page_number }}"
+                        class="btn-kesiris btn-kesiris--secondary btn-kesiris--sm"
+                        aria-label="Page suivante"
+                    >
+                        <span>Suivant</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

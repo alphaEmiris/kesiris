@@ -6,16 +6,14 @@
 {% endblock %}
 
 {% block content %}
-{% url 'products:list' as products_list_url %}
-{% with products_href=products_list_url|default:'/produits/' %}
 
 <!-- =========================================================
-     1. HERO CINÉMATOGRAPHIQUE
+     1. HERO CINÉMATOGRAPHIQUE (FULL-BLEED)
 ========================================================== -->
 <section id="hero" class="hero-section">
     <div class="hero-grid-overlay" aria-hidden="true"></div>
 
-    <div class="container hero-container">
+    <div class="container-full hero-container">
         <div class="hero-layout">
             <!-- Contenu éditorial -->
             <div class="hero-content">
@@ -41,7 +39,7 @@
 
                 <div class="hero-actions">
                     <a
-                        href="{{ products_href }}"
+                        href="{% url 'products:list' %}"
                         class="btn-kesiris btn-kesiris--primary btn-kesiris--lg"
                     >
                         <span>Explorer nos produits</span>
@@ -170,18 +168,23 @@
      2. BANDEAU « NOS PRODUITS » (PIÈCE MAÎTRESSE)
 ========================================================== -->
 <section id="products" class="section-block section-products">
-    <div class="container">
-        <div class="section-header" data-animate>
-            <span class="section-eyebrow">Nos Produits</span>
-            <h2 class="section-title">Des logiciels conçus pour accélérer votre croissance.</h2>
-            <p class="section-lead">
-                Chaque outil de l'écosystème Kesiris répond à un besoin opérationnel concret et s'intègre nativement à votre compte unique.
-            </p>
+    <div class="container-full">
+        <div class="section-header section-header--split" data-animate>
+            <div>
+                <span class="section-eyebrow">Nos Produits</span>
+                <h2 class="section-title">Des logiciels conçus pour accélérer votre croissance.</h2>
+                <p class="section-lead">
+                    Chaque outil de l'écosystème Kesiris répond à un besoin opérationnel concret et s'intègre nativement à votre compte unique.
+                </p>
+            </div>
+            <a href="{% url 'products:list' %}" class="card-cta-link section-all-link">
+                <span>Voir tous les produits</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
         </div>
 
         <div class="products-grid">
             {% for product in featured_products %}
-                {% url 'products:detail' product.slug as product_detail_url %}
                 <article
                     class="product-card"
                     data-animate
@@ -239,29 +242,9 @@
                                 <span>{{ product.cta_text|default:"Découvrir" }}</span>
                                 <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                             </a>
-                        {% elif product_detail_url %}
-                            <a
-                                href="{{ product_detail_url }}"
-                                class="card-cta-link"
-                                aria-label="{{ product.cta_text|default:'Découvrir' }} {{ product.name }}"
-                            >
-                                <span>{{ product.cta_text|default:"Découvrir" }}</span>
-                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                            </a>
-                        {% elif product.cta_url %}
-                            <a
-                                href="{{ product.cta_url }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="card-cta-link"
-                                aria-label="{{ product.cta_text|default:'Découvrir' }} {{ product.name }}"
-                            >
-                                <span>{{ product.cta_text|default:"Découvrir" }}</span>
-                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                            </a>
                         {% else %}
                             <a
-                                href="/produits/{{ product.slug }}/"
+                                href="{% url 'products:detail' product.slug %}"
                                 class="card-cta-link"
                                 aria-label="{{ product.cta_text|default:'Découvrir' }} {{ product.name }}"
                             >
@@ -287,13 +270,19 @@
      3. SERVICES & ACCOMPAGNEMENT (LAYOUT ALTERNÉ)
 ========================================================== -->
 <section id="services" class="section-block section-services">
-    <div class="container">
-        <div class="section-header" data-animate>
-            <span class="section-eyebrow">Services &amp; Accompagnement</span>
-            <h2 class="section-title">De la conception au déploiement, à vos côtés.</h2>
-            <p class="section-lead">
-                Au-delà de nos logiciels, nos équipes techniques vous accompagnent pour bâtir des plateformes robustes, rapides et adaptées à votre métier.
-            </p>
+    <div class="container-full">
+        <div class="section-header section-header--split" data-animate>
+            <div>
+                <span class="section-eyebrow">Services &amp; Accompagnement</span>
+                <h2 class="section-title">De la conception au déploiement, à vos côtés.</h2>
+                <p class="section-lead">
+                    Au-delà de nos logiciels, nos équipes techniques vous accompagnent pour bâtir des plateformes robustes, rapides et adaptées à votre métier.
+                </p>
+            </div>
+            <a href="{% url 'services:list' %}" class="card-cta-link section-all-link">
+                <span>Voir tous les services</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
         </div>
 
         <div class="services-stack">
@@ -359,14 +348,16 @@
                             {% if service.cta_url %}
                                 <a
                                     href="{{ service.cta_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     class="btn-kesiris btn-kesiris--secondary"
                                 >
                                     <span>{{ service.cta_text|default:"En savoir plus" }}</span>
-                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                                 </a>
                             {% else %}
                                 <a
-                                    href="#contact"
+                                    href="{% url 'services:detail' service.slug %}"
                                     class="btn-kesiris btn-kesiris--secondary"
                                 >
                                     <span>{{ service.cta_text|default:"En savoir plus" }}</span>
@@ -392,13 +383,19 @@
      4. L'ÉCOSYSTÈME KESIRIS (MARQUES & ACTIVITÉS)
 ========================================================== -->
 <section id="ecosystem" class="section-block section-ecosystem">
-    <div class="container">
-        <div class="section-header" data-animate>
-            <span class="section-eyebrow">L'Écosystème</span>
-            <h2 class="section-title">Nos marques et initiatives.</h2>
-            <p class="section-lead">
-                Kesiris fédère des marques spécialisées qui partagent la même exigence technologique et une vision commune pour l'Afrique.
-            </p>
+    <div class="container-full">
+        <div class="section-header section-header--split" data-animate>
+            <div>
+                <span class="section-eyebrow">L'Écosystème</span>
+                <h2 class="section-title">Nos marques et initiatives.</h2>
+                <p class="section-lead">
+                    Kesiris fédère des marques spécialisées qui partagent la même exigence technologique et une vision commune pour l'Afrique.
+                </p>
+            </div>
+            <a href="{% url 'brands:list' %}" class="card-cta-link section-all-link">
+                <span>Explorer tout l'écosystème</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
         </div>
 
         <div class="brands-grid">
@@ -446,6 +443,15 @@
                             <span>Découvrir</span>
                             <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                         </a>
+                    {% else %}
+                        <a
+                            href="{% url 'brands:detail' brand.slug %}"
+                            class="card-cta-link"
+                            aria-label="Découvrir {{ brand.name }}"
+                        >
+                            <span>Découvrir</span>
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
                     {% endif %}
                 </article>
             {% empty %}
@@ -464,7 +470,7 @@
      5. POURQUOI KESIRIS (CONFIANCE)
 ========================================================== -->
 <section id="why-kesiris" class="section-block section-trust">
-    <div class="container">
+    <div class="container-full">
         <div class="section-header" data-animate>
             <span class="section-eyebrow">Pourquoi Kesiris</span>
             <h2 class="section-title">Une fondation pensée pour durer et scaler.</h2>
@@ -519,12 +525,12 @@
 
 
 <!-- =========================================================
-     6. SECTION CTA FINALE
+     6. SECTION CTA FINALE (FULL-BLEED)
 ========================================================== -->
 <section id="contact" class="cta-banner">
     <div class="cta-parallax-bg" data-parallax aria-hidden="true"></div>
 
-    <div class="container cta-banner-inner" data-animate>
+    <div class="container-full cta-inner" data-animate>
         <span class="cta-eyebrow">Passez à l'action</span>
         <h2 class="cta-title">Prêt à digitaliser votre activité ?</h2>
         <p class="cta-subtitle">
@@ -556,5 +562,4 @@
     </div>
 </section>
 
-{% endwith %}
 {% endblock %}
