@@ -1,119 +1,260 @@
-<header
-    id="mainHeader"
-    class="main-header">
-    <nav
-        class="navbar navbar-expand-lg">
-        <div class="container">
-
-            <!-- 
-            <a class="navbar-brand kesiris-logo" 
-            href="{% url 'core:home' %}">
-            <span class="logo-symbol">K</span>
-            <span class="logo-name">Kesiris</span>
+{% url 'core:home' as home_url %}
+{% url 'products:list' as products_list_url %}
+{% with products_href=products_list_url|default:'/produits/' %}
+<header id="mainHeader" class="site-header">
+    <nav class="site-nav container" aria-label="Navigation principale">
+        <!-- Logo -->
+        <a
+            class="brand-link"
+            href="{{ home_url }}"
+            aria-label="{{ site_settings.company_name|default:'Kesiris' }} — Retour à l'accueil"
+        >
+            {% if site_settings and site_settings.logo %}
+                <img
+                    src="{{ site_settings.logo.url }}"
+                    alt="{{ site_settings.company_name|default:'Kesiris' }}"
+                    class="site-logo"
+                    height="40"
+                >
+            {% else %}
+                <span class="logo-symbol" aria-hidden="true">K</span>
+            {% endif %}
+            <span class="logo-name">
+                {{ site_settings.company_name|default:"Kesiris" }}
+            </span>
         </a>
-        LOGO -->
-        <a class="navbar-brand kesiris-logo" href="{% url 'core:home' %}">
-            
-        {% if site_settings and site_settings.logo %}
-            <img
-            src="{{ site_settings.logo.url }}"
-            alt="{{ site_settings.company_name }}"
-            class="site-logo">
-        {% else %}
 
-        <span class="logo-symbol">
-            K
-        </span>
+        <!-- Navigation Desktop (>= 992px) -->
+        <ul class="nav-links-desktop">
+            <li class="nav-dropdown" data-dropdown>
+                <button
+                    type="button"
+                    class="nav-link-item nav-dropdown-trigger"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    aria-controls="navProductsMenu"
+                >
+                    <span>Produits</span>
+                    <i class="bi bi-chevron-down nav-chevron" aria-hidden="true"></i>
+                </button>
 
-        {% endif %}
+                <div
+                    id="navProductsMenu"
+                    class="nav-dropdown-panel"
+                    role="region"
+                    aria-label="Produits Kesiris"
+                >
+                    <div class="nav-dropdown-list">
+                        {% for product in nav_products %}
+                            {% url 'products:detail' product.slug as product_detail_url %}
+                            <a
+                                href="{% if product.website_url %}{{ product.website_url }}{% elif product_detail_url %}{{ product_detail_url }}{% elif product.cta_url %}{{ product.cta_url }}{% else %}/produits/{{ product.slug }}/{% endif %}"
+                                class="nav-dropdown-item"
+                                {% if product.website_url %}target="_blank" rel="noopener noreferrer"{% endif %}
+                            >
+                                <span class="nav-dropdown-icon" aria-hidden="true">
+                                    {% if product.logo %}
+                                        <img
+                                            src="{{ product.logo.url }}"
+                                            alt=""
+                                            width="24"
+                                            height="24"
+                                            loading="lazy"
+                                        >
+                                    {% else %}
+                                        <i class="bi bi-box-seam"></i>
+                                    {% endif %}
+                                </span>
+                                <span class="nav-dropdown-meta">
+                                    <span class="nav-dropdown-title">
+                                        {{ product.name }}
+                                        <span class="status-dot status-dot--{{ product.status }}" aria-hidden="true"></span>
+                                    </span>
+                                    <span class="nav-dropdown-desc">
+                                        {% if product.short_description %}
+                                            {{ product.short_description|truncatechars:64 }}
+                                        {% elif product.tagline %}
+                                            {{ product.tagline|truncatechars:64 }}
+                                        {% else %}
+                                            {{ product.get_product_type_display }}
+                                        {% endif %}
+                                    </span>
+                                </span>
+                            </a>
+                        {% empty %}
+                            <a href="{{ home_url }}#products" class="nav-dropdown-item">
+                                <span class="nav-dropdown-icon" aria-hidden="true">
+                                    <i class="bi bi-grid"></i>
+                                </span>
+                                <span class="nav-dropdown-meta">
+                                    <span class="nav-dropdown-title">Catalogue en cours</span>
+                                    <span class="nav-dropdown-desc">Nos solutions SaaS arrivent bientôt.</span>
+                                </span>
+                            </a>
+                        {% endfor %}
+                    </div>
 
-
-    <span class="logo-name">
-
-        {% if site_settings %}
-            {{ site_settings.company_name }}
-        {% else %}
-            Kesiris
-        {% endif %}
-
-    </span>
-
-</a>
-
-            <!-- MOBILE BUTTON -->
-
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar"
-                aria-controls="mainNavbar"
-                aria-expanded="false"
-                aria-label="Ouvrir le menu">
-                <span class="navbar-toggler-icon"></span>
-
-            </button>
-
-
-            <!-- NAVIGATION -->
-
-            <div
-                class="collapse navbar-collapse"
-                id="mainNavbar">
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-
-                    <li class="nav-item">
-                        <a
-                            class="nav-link active"
-                            href="{% url 'core:home' %}">
-                            Accueil
+                    <div class="nav-dropdown-footer">
+                        <a href="{{ products_href }}" class="nav-dropdown-all">
+                            Découvrir tous les produits
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
-                    </li>
+                    </div>
+                </div>
+            </li>
 
+            <li>
+                <a class="nav-link-item" href="{{ home_url }}#services">Services</a>
+            </li>
+            <li>
+                <a class="nav-link-item" href="{{ home_url }}#ecosystem">Écosystème</a>
+            </li>
+            <li>
+                <a class="nav-link-item" href="{{ home_url }}#contact">Contact</a>
+            </li>
+        </ul>
 
-                    <li class="nav-item">
-                        <a
-                            class="nav-link"
-                            href="#activities">
-                            Nos activites
-                        </a>
-                    </li>
-
-
-                    <li class="nav-item">
-                        <a
-                            class="nav-link"
-                            href="#services">
-                            Services
-                        </a>
-                    </li>
-
-
-                    <li class="nav-item"><a
-                            class="nav-link"
-                            href="#about">
-                            ? propos
-                        </a>
-                    </li>
-
-
-                    <li class="nav-item ms-lg-3">
-                        <a
-                            href="#contact"
-                            class="btn btn-dark px-4"
-                        >
-                            Nous contacter
-                        </a>
-
-                    </li>
-
-
-                </ul>
-
-            </div>
-
+        <!-- Actions Desktop (>= 992px) -->
+        <div class="nav-actions-desktop">
+            <a
+                href="https://compte.kesiris.com/login"
+                class="btn-kesiris btn-kesiris--ghost btn-kesiris--sm"
+            >
+                Connexion
+            </a>
+            <a
+                href="{{ products_href }}"
+                class="btn-kesiris btn-kesiris--primary btn-kesiris--sm"
+            >
+                Découvrir les outils
+            </a>
         </div>
 
+        <!-- Bouton Burger Mobile (< 992px) -->
+        <button
+            id="mobileMenuToggle"
+            type="button"
+            class="mobile-burger"
+            aria-label="Ouvrir le menu de navigation"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+        >
+            <span class="burger-line" aria-hidden="true"></span>
+            <span class="burger-line" aria-hidden="true"></span>
+            <span class="burger-line" aria-hidden="true"></span>
+        </button>
     </nav>
-
 </header>
+
+<!-- Drawer plein écran Mobile (< 992px) -->
+<div
+    id="mobileDrawer"
+    class="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu de navigation mobile"
+    aria-hidden="true"
+>
+    <div class="mobile-drawer-header container">
+        <a
+            class="brand-link"
+            href="{{ home_url }}"
+            data-drawer-close
+            aria-label="{{ site_settings.company_name|default:'Kesiris' }} — Accueil"
+        >
+            {% if site_settings and site_settings.logo %}
+                <img
+                    src="{{ site_settings.logo.url }}"
+                    alt="{{ site_settings.company_name|default:'Kesiris' }}"
+                    class="site-logo"
+                    height="40"
+                >
+            {% else %}
+                <span class="logo-symbol" aria-hidden="true">K</span>
+            {% endif %}
+            <span class="logo-name">
+                {{ site_settings.company_name|default:"Kesiris" }}
+            </span>
+        </a>
+
+        <button
+            id="mobileMenuClose"
+            type="button"
+            class="mobile-close-btn"
+            aria-label="Fermer le menu de navigation"
+            data-drawer-close
+        >
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="mobile-drawer-body container">
+        <nav aria-label="Navigation mobile">
+            <ul class="mobile-nav-list">
+                <li>
+                    <a href="{{ products_href }}" class="mobile-nav-link" data-drawer-close>
+                        <span>Produits</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    {% if nav_products %}
+                        <ul class="mobile-sublist">
+                            {% for product in nav_products %}
+                                {% url 'products:detail' product.slug as product_detail_url %}
+                                <li>
+                                    <a
+                                        href="{% if product.website_url %}{{ product.website_url }}{% elif product_detail_url %}{{ product_detail_url }}{% elif product.cta_url %}{{ product.cta_url }}{% else %}/produits/{{ product.slug }}/{% endif %}"
+                                        class="mobile-sublink"
+                                        data-drawer-close
+                                        {% if product.website_url %}target="_blank" rel="noopener noreferrer"{% endif %}
+                                    >
+                                        <span>{{ product.name }}</span>
+                                        <span class="status-badge status-badge--{{ product.status }} status-badge--xs">
+                                            {{ product.get_status_display }}
+                                        </span>
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </li>
+                <li>
+                    <a href="{{ home_url }}#services" class="mobile-nav-link" data-drawer-close>
+                        <span>Services</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ home_url }}#ecosystem" class="mobile-nav-link" data-drawer-close>
+                        <span>Écosystème</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ home_url }}#contact" class="mobile-nav-link" data-drawer-close>
+                        <span>Contact</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="mobile-drawer-actions">
+            <a
+                href="https://compte.kesiris.com/login"
+                class="btn-kesiris btn-kesiris--secondary btn-kesiris--full"
+            >
+                <i class="bi bi-person-circle" aria-hidden="true"></i>
+                Connexion à compte.kesiris.com
+            </a>
+            <a
+                href="{{ products_href }}"
+                class="btn-kesiris btn-kesiris--primary btn-kesiris--full"
+                data-drawer-close
+            >
+                Découvrir les outils
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</div>
+{% endwith %}

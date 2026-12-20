@@ -1,537 +1,560 @@
 {% extends "core/base.html" %}
-
+{% load static %}
 
 {% block title %}
-    Kesiris ? Construire. Innover. Transformer.
+    {{ site_settings.company_name|default:"Kesiris" }} — L'écosystème numérique pour les entreprises africaines
 {% endblock %}
 
-
 {% block content %}
-
+{% url 'products:list' as products_list_url %}
+{% with products_href=products_list_url|default:'/produits/' %}
 
 <!-- =========================================================
-     HERO
+     1. HERO CINÉMATOGRAPHIQUE
 ========================================================== -->
+<section id="hero" class="hero-section">
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
 
-<section class="hero-section">
-
-    <div class="container">
-
-        <div class="row align-items-center min-vh-100">
-            <div class="col-lg-7">
+    <div class="container hero-container">
+        <div class="hero-layout">
+            <!-- Contenu éditorial -->
+            <div class="hero-content">
                 <div class="hero-badge">
-                    <span class="hero-badge-dot"></span>
-                    L'ecosysteme Kesiris
+                    <span class="hero-badge-dot" aria-hidden="true"></span>
+                    <span>Écosystème numérique • Afrique &amp; International</span>
                 </div>
 
                 <h1 class="hero-title">
-                    Construire.
-                    <br>
-                    Innover.
-                    <br>
-                    <span>
-                        Transformer.
-                    </span>
+                    <span class="hero-word" style="--word-index: 0;">L'écosystème</span>
+                    <span class="hero-word" style="--word-index: 1;">numérique</span>
+                    <span class="hero-word" style="--word-index: 2;">conçu</span>
+                    <span class="hero-word" style="--word-index: 3;">pour</span>
+                    <span class="hero-word hero-word--accent" style="--word-index: 4;">propulser</span>
+                    <span class="hero-word hero-word--accent" style="--word-index: 5;">les</span>
+                    <span class="hero-word hero-word--accent" style="--word-index: 6;">entreprises</span>
+                    <span class="hero-word hero-word--accent" style="--word-index: 7;">africaines.</span>
                 </h1>
 
-
-                <p class="hero-description">
-
-                    Kesiris developpe des entreprises,
-                    des technologies et des solutions
-                    destinees a creer de la valeur durable
-                    en Afrique et dans le monde.
-
+                <p class="hero-subtitle">
+                    Kesiris regroupe des logiciels SaaS, des outils d'automatisation et des services sur mesure pour digitaliser votre activité.
                 </p>
-
 
                 <div class="hero-actions">
-
                     <a
-                        href="#activities"
-                        class="btn btn-dark btn-lg px-4"
+                        href="{{ products_href }}"
+                        class="btn-kesiris btn-kesiris--primary btn-kesiris--lg"
                     >
-
-                        Decouvrir Kesiris
-
-                        <i class="bi bi-arrow-right ms-2"></i>
-
+                        <span>Explorer nos produits</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
 
-
-                    <a
-                        href="#services"
-                        class="btn btn-outline-dark btn-lg px-4"
-                    >
-
-                        Nos solutions
-
-                    </a>
-
+                    {% if site_settings and site_settings.phone and whatsapp_phone %}
+                        <a
+                            href="https://wa.me/{{ whatsapp_phone }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-kesiris btn-kesiris--secondary btn-kesiris--lg"
+                            aria-label="Parler à un expert Kesiris sur WhatsApp"
+                        >
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                            <span>Parler à un expert</span>
+                        </a>
+                    {% else %}
+                        <a
+                            href="#contact"
+                            class="btn-kesiris btn-kesiris--secondary btn-kesiris--lg"
+                        >
+                            <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                            <span>Parler à un expert</span>
+                        </a>
+                    {% endif %}
                 </div>
 
+                <ul class="hero-trust-strip" aria-label="Points clés de la plateforme">
+                    <li>
+                        <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                        <span>Mobile Money (MoMo / OM)</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                        <span>SSO compte.kesiris.com</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                        <span>Optimisé faible débit</span>
+                    </li>
+                </ul>
             </div>
 
-
-            <!-- HERO VISUAL -->
-
-            <div class="col-lg-5">
-
-                <div class="hero-visual">
-
-                    <div class="hero-orbit orbit-1"></div>
-
-                    <div class="hero-orbit orbit-2"></div>
-
-                    <div class="hero-center">
-
-                        <span>
-                            K
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================================
-     VISION
-========================================================== -->
-
-<section
-    id="about"
-    class="vision-section section-padding"
->
-
-    <div class="container">
-
-        <div class="row">
-
-            <div class="col-lg-5">
-
-                <span class="section-label">
-                    Notre vision
-                </span>
-
-                <h2 class="section-title">
-
-                    Creer des solutions
-                    qui comptent.
-
-                </h2>
-
-            </div>
-
-
-            <div class="col-lg-6 offset-lg-1">
-
-                <p class="section-text">
-
-                    Kesiris est pense comme un ecosysteme
-                    entrepreneurial regroupant differentes
-                    entreprises, marques, produits et
-                    technologies.
-
-                </p>
-
-                <p class="section-text">
-
-                    Notre ambition est de construire des
-                    solutions adaptees aux realites africaines
-                    tout en visant des standards internationaux.
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================================
-     ACTIVITIES
-========================================================== -->
-
-<section
-    id="activities"
-    class="activities-section section-padding"
->
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <span class="section-label">
-                L'ecosysteme
-            </span>
-
-            <h2 class="section-title">
-                Nos activites
-            </h2>
-
-            <p>
-                Decouvrez les differentes entreprises,
-                marques et initiatives qui composent Kesiris.
-            </p>
-
-        </div>
-
-
-        <div class="row g-4">
-
-            {% for brand in featured_brands %}
-
-                <div class="col-md-6 col-lg-4">
-
-                    <div class="activity-card">
-
-
-                        <div class="activity-icon">
-
-                            {% if brand.icon %}
-
-                                <i class="{{ brand.icon }}"></i>
-
-                            {% else %}
-
-                                <i class="bi bi-building"></i>
-
-                            {% endif %}
-
+            <!-- Visuel abstrait CSS pur (Dashboard Glassmorphism + Halo conic) -->
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-mockup-frame">
+                    <div class="hero-mockup-halo"></div>
+                    <div class="hero-mockup">
+                        <div class="mockup-topbar">
+                            <div class="mockup-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="mockup-domain">
+                                <i class="bi bi-lock-fill"></i>
+                                <span>compte.kesiris.com</span>
+                            </div>
+                            <span class="mockup-live-pill">SSO Actif</span>
                         </div>
 
+                        <div class="mockup-grid">
+                            <div class="mockup-card mockup-card--kpi">
+                                <span class="mockup-label">Flux Mobile Money</span>
+                                <strong class="mockup-value">+142%</strong>
+                                <span class="mockup-sub">MoMo &amp; Orange Money</span>
+                            </div>
+                            <div class="mockup-card mockup-card--kpi">
+                                <span class="mockup-label">Disponibilité Cloud</span>
+                                <strong class="mockup-value">99,9%</strong>
+                                <span class="mockup-sub">Architecture modulaire</span>
+                            </div>
+                        </div>
 
-                        {% if brand.category %}
+                        <div class="mockup-card mockup-chart-card">
+                            <div class="mockup-chart-header">
+                                <span class="mockup-label">Activité de l'écosystème</span>
+                                <span class="mockup-trend">
+                                    <i class="bi bi-graph-up-arrow"></i>
+                                    Temps réel
+                                </span>
+                            </div>
+                            <div class="mockup-bars">
+                                <span class="mockup-bar" style="--bar-h: 42%;"></span>
+                                <span class="mockup-bar" style="--bar-h: 64%;"></span>
+                                <span class="mockup-bar" style="--bar-h: 54%;"></span>
+                                <span class="mockup-bar" style="--bar-h: 82%;"></span>
+                                <span class="mockup-bar mockup-bar--peak" style="--bar-h: 96%;"></span>
+                                <span class="mockup-bar" style="--bar-h: 74%;"></span>
+                            </div>
+                        </div>
 
-                            <span class="activity-category">
-
-                                {{ brand.category.name }}
-
-                            </span>
-
-                        {% endif %}
-
-
-                        <h3>
-                            {{ brand.name }}
-                        </h3>
-
-
-                        {% if brand.short_description %}
-
-                            <p>
-                                {{ brand.short_description }}
-                            </p>
-
-                        {% endif %}
-
-
-                        {% if brand.website_url %}
-
-                            <a
-                                href="{{ brand.website_url }}"
-                                target="_blank"
-                                rel="noopener"
-                            >
-
-                                Decouvrir
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
-                        {% else %}
-
-                            <a
-                                href="#"
-                            >
-
-                                Decouvrir
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
-                        {% endif %}
-
-
+                        <div class="mockup-modules">
+                            <div class="mockup-module-pill">
+                                <i class="bi bi-cpu"></i>
+                                <span>SaaS</span>
+                            </div>
+                            <div class="mockup-module-pill">
+                                <i class="bi bi-lightning-charge"></i>
+                                <span>Automatisation</span>
+                            </div>
+                            <div class="mockup-module-pill">
+                                <i class="bi bi-whatsapp"></i>
+                                <span>WhatsApp</span>
+                            </div>
+                        </div>
                     </div>
-
                 </div>
-
-            {% empty %}
-
-                <div class="col-12">
-
-                    <p class="text-muted">
-                        Aucune activite n'est actuellement publiee.
-                    </p>
-
-                </div>
-
-            {% endfor %}
-
+            </div>
         </div>
-
     </div>
 
+    <!-- Indicateur de scroll -->
+    <a
+        href="#products"
+        class="hero-scroll-indicator"
+        aria-label="Défiler vers nos produits"
+    >
+        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+    </a>
 </section>
 
 
 <!-- =========================================================
-     SERVICES
+     2. BANDEAU « NOS PRODUITS » (PIÈCE MAÎTRESSE)
 ========================================================== -->
-
-<section
-    id="services"
-    class="services-section section-padding"
->
-
+<section id="products" class="section-block section-products">
     <div class="container">
-
-        <div class="section-heading">
-
-            <span class="section-label">
-                Nos solutions
-            </span>
-
-            <h2 class="section-title">
-                Ce que nous construisons
-            </h2>
-
+        <div class="section-header" data-animate>
+            <span class="section-eyebrow">Nos Produits</span>
+            <h2 class="section-title">Des logiciels conçus pour accélérer votre croissance.</h2>
+            <p class="section-lead">
+                Chaque outil de l'écosystème Kesiris répond à un besoin opérationnel concret et s'intègre nativement à votre compte unique.
+            </p>
         </div>
 
+        <div class="products-grid">
+            {% for product in featured_products %}
+                {% url 'products:detail' product.slug as product_detail_url %}
+                <article
+                    class="product-card"
+                    data-animate
+                    style="--index: {{ forloop.counter0 }};"
+                >
+                    <div class="product-card-top">
+                        <div class="product-icon-wrap">
+                            {% if product.logo %}
+                                <img
+                                    src="{{ product.logo.url }}"
+                                    alt="{{ product.name }}"
+                                    class="product-logo-img"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <span class="product-icon-fallback" aria-hidden="true">
+                                    <i class="bi bi-box-seam"></i>
+                                </span>
+                            {% endif %}
+                        </div>
 
-        <div class="row g-4">
-
-            {% for service in featured_services %}
-
-                <div class="col-md-6 col-lg-3">
-
-                    <div class="service-card">
-
-
-                        {% if service.icon %}
-
-                            <i class="{{ service.icon }}"></i>
-
-                        {% else %}
-
-                            <i class="bi bi-grid"></i>
-
-                        {% endif %}
-
-
-                        <h3>
-                            {{ service.name }}
-                        </h3>
-
-
-                        <p>
-
-                            {{ service.short_description }}
-
-                        </p>
-
-
-                        {% if service.cta_url %}
-
-                            <a
-                                href="{{ service.cta_url }}"
-                                class="service-link"
-                            >
-
-                                {{ service.cta_text }}
-
-                                <i class="bi bi-arrow-right"></i>
-
-                            </a>
-
-                        {% endif %}
-
-
+                        <span class="status-badge status-badge--{{ product.status }}">
+                            <span class="status-dot status-dot--{{ product.status }}" aria-hidden="true"></span>
+                            {{ product.get_status_display }}
+                        </span>
                     </div>
 
-                </div>
+                    <div class="product-card-body">
+                        <span class="card-kicker">{{ product.get_product_type_display }}</span>
+                        <h3 class="product-title">{{ product.name }}</h3>
+                        <p class="product-promise">
+                            {% if product.short_description %}
+                                {{ product.short_description }}
+                            {% else %}
+                                {{ product.description|truncatechars:80 }}
+                            {% endif %}
+                        </p>
+                    </div>
 
-            {% empty %}
-
-                <div class="col-12">
-
-                    <p class="text-muted">
-                        Aucun service n'est actuellement publie.
-                    </p>
-
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<section
-    id="products"
-    class="products-section section-padding"
->
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <span class="section-label">
-                Nos produits
-            </span>
-
-            <h2 class="section-title">
-                Les solutions Kesiris
-            </h2>
-
-            <p>
-                Decouvrez nos produits et logiciels
-                concus pour resoudre des problemes reels.
-            </p>
-
-        </div>
-
-
-        <div class="row g-4">
-
-            {% for product in featured_products %}
-
-                <div class="col-md-6 col-lg-4">
-
-                    <div class="activity-card">
-
-
-                        {% if product.logo %}
-
-                            <img
-                                src="{{ product.logo.url }}"
-                                alt="{{ product.name }}"
-                                class="img-fluid mb-4"
-                                style="max-height:70px;"
-                            >
-
-                        {% else %}
-
-                            <div class="activity-icon">
-
-                                <i class="bi bi-box"></i>
-
-                            </div>
-
+                    <div class="product-card-footer">
+                        {% if product.price %}
+                            <span class="product-price">
+                                {{ product.price|floatformat:"-2" }} {{ product.currency }}
+                            </span>
                         {% endif %}
 
-
-                        <span class="activity-category">
-
-                            {{ product.get_product_type_display }}
-
-                        </span>
-
-
-                        <h3>
-                            {{ product.name }}
-                        </h3>
-
-
-                        <p>
-                            {{ product.short_description }}
-                        </p>
-
-
-                        {% if product.cta_url %}
-
+                        {% if product.website_url %}
+                            <a
+                                href="{{ product.website_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="card-cta-link"
+                                aria-label="{{ product.cta_text|default:'Découvrir' }} {{ product.name }} (nouvel onglet)"
+                            >
+                                <span>{{ product.cta_text|default:"Découvrir" }}</span>
+                                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        {% elif product_detail_url %}
+                            <a
+                                href="{{ product_detail_url }}"
+                                class="card-cta-link"
+                                aria-label="{{ product.cta_text|default:'Découvrir' }} {{ product.name }}"
+                            >
+                                <span>{{ product.cta_text|default:"Découvrir" }}</span>
+                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        {% elif product.cta_url %}
                             <a
                                 href="{{ product.cta_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="card-cta-link"
+                                aria-label="{{ product.cta_text|default:'Découvrir' }} {{ product.name }}"
                             >
-
-                                {{ product.cta_text }}
-
-                                <i class="bi bi-arrow-right"></i>
-
+                                <span>{{ product.cta_text|default:"Découvrir" }}</span>
+                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </a>
-
+                        {% else %}
+                            <a
+                                href="/produits/{{ product.slug }}/"
+                                class="card-cta-link"
+                                aria-label="{{ product.cta_text|default:'Découvrir' }} {{ product.name }}"
+                            >
+                                <span>{{ product.cta_text|default:"Découvrir" }}</span>
+                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
                         {% endif %}
-
                     </div>
-
-                </div>
-
+                </article>
             {% empty %}
-
-                <div class="col-12">
-
-                    <p class="text-muted">
-                        Aucun produit n'est actuellement publie.
-                    </p>
-
+                <div class="empty-state-card" data-animate>
+                    <i class="bi bi-boxes empty-state-icon" aria-hidden="true"></i>
+                    <h3>Nos premiers produits arrivent</h3>
+                    <p>Activez des produits mis en avant depuis l'administration pour les afficher ici.</p>
                 </div>
-
             {% endfor %}
-
         </div>
-
     </div>
-
 </section>
 
 
 <!-- =========================================================
-     CTA
+     3. SERVICES & ACCOMPAGNEMENT (LAYOUT ALTERNÉ)
 ========================================================== -->
-
-<section
-    id="contact"
-    class="cta-section"
->
-
+<section id="services" class="section-block section-services">
     <div class="container">
-
-        <div class="cta-box">
-
-            <span class="section-label">
-                Travaillons ensemble
-            </span>
-
-            <h2>
-                Une idee ?
-                Construisons-la ensemble.
-            </h2>
-
-            <p>
-                Vous avez un projet, une entreprise ou
-                une idee que vous souhaitez developper ?
+        <div class="section-header" data-animate>
+            <span class="section-eyebrow">Services &amp; Accompagnement</span>
+            <h2 class="section-title">De la conception au déploiement, à vos côtés.</h2>
+            <p class="section-lead">
+                Au-delà de nos logiciels, nos équipes techniques vous accompagnent pour bâtir des plateformes robustes, rapides et adaptées à votre métier.
             </p>
-
-            <a
-                href="https://wa.me/{{ site_settings.phone }}"
-                class="btn btn-light btn-lg px-5">
-                Nous contacter
-                <i class="bi bi-arrow-right ms-2"></i>
-            </a>
-
         </div>
 
-    </div>
+        <div class="services-stack">
+            {% for service in featured_services %}
+                <article
+                    class="service-row{% if forloop.counter|divisibleby:2 %} service-row--reverse{% endif %}"
+                    data-animate
+                    style="--index: {{ forloop.counter0 }};"
+                >
+                    <!-- Visuel / Icône -->
+                    <div class="service-visual">
+                        {% if service.image %}
+                            <img
+                                src="{{ service.image.url }}"
+                                alt="{{ service.name }}"
+                                class="service-image"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <div class="service-visual-placeholder" aria-hidden="true">
+                                <div class="service-visual-glow"></div>
+                                <div class="service-visual-icon">
+                                    <i class="{{ service.icon|default:'bi bi-layers' }}"></i>
+                                </div>
+                                {% if service.category %}
+                                    <span class="service-visual-tag">{{ service.category.name }}</span>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
 
+                    <!-- Contenu -->
+                    <div class="service-content">
+                        <div class="service-meta-row">
+                            <span class="service-icon-badge" aria-hidden="true">
+                                <i class="{{ service.icon|default:'bi bi-grid' }}"></i>
+                            </span>
+                            {% if service.category %}
+                                <span class="card-kicker">{{ service.category.name }}</span>
+                            {% elif service.brand %}
+                                <span class="card-kicker">{{ service.brand.name }}</span>
+                            {% endif %}
+                        </div>
+
+                        <h3 class="service-title">{{ service.name }}</h3>
+
+                        <p class="service-desc">
+                            {% if service.short_description %}
+                                {{ service.short_description }}
+                            {% else %}
+                                {{ service.description|truncatechars:220 }}
+                            {% endif %}
+                        </p>
+
+                        <div class="service-footer">
+                            {% if service.price_text %}
+                                <span class="service-price-pill">
+                                    <i class="bi bi-tag" aria-hidden="true"></i>
+                                    {{ service.price_text }}
+                                </span>
+                            {% endif %}
+
+                            {% if service.cta_url %}
+                                <a
+                                    href="{{ service.cta_url }}"
+                                    class="btn-kesiris btn-kesiris--secondary"
+                                >
+                                    <span>{{ service.cta_text|default:"En savoir plus" }}</span>
+                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            {% else %}
+                                <a
+                                    href="#contact"
+                                    class="btn-kesiris btn-kesiris--secondary"
+                                >
+                                    <span>{{ service.cta_text|default:"En savoir plus" }}</span>
+                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state-card" data-animate>
+                    <i class="bi bi-tools empty-state-icon" aria-hidden="true"></i>
+                    <h3>Services en préparation</h3>
+                    <p>Aucun service n'est actuellement publié sur la page d'accueil.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
 </section>
 
 
+<!-- =========================================================
+     4. L'ÉCOSYSTÈME KESIRIS (MARQUES & ACTIVITÉS)
+========================================================== -->
+<section id="ecosystem" class="section-block section-ecosystem">
+    <div class="container">
+        <div class="section-header" data-animate>
+            <span class="section-eyebrow">L'Écosystème</span>
+            <h2 class="section-title">Nos marques et initiatives.</h2>
+            <p class="section-lead">
+                Kesiris fédère des marques spécialisées qui partagent la même exigence technologique et une vision commune pour l'Afrique.
+            </p>
+        </div>
+
+        <div class="brands-grid">
+            {% for brand in featured_brands %}
+                <article
+                    class="brand-card"
+                    data-animate
+                    style="--index: {{ forloop.counter0 }};"
+                >
+                    <div class="brand-card-header">
+                        {% if brand.logo %}
+                            <img
+                                src="{{ brand.logo.url }}"
+                                alt="{{ brand.name }}"
+                                class="brand-logo-img"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <span class="brand-icon-box" aria-hidden="true">
+                                <i class="{{ brand.icon|default:'bi bi-building' }}"></i>
+                            </span>
+                        {% endif %}
+
+                        {% if brand.category %}
+                            <span class="card-kicker">{{ brand.category.name }}</span>
+                        {% endif %}
+                    </div>
+
+                    <h3 class="brand-title">{{ brand.name }}</h3>
+
+                    {% if brand.short_description or brand.tagline %}
+                        <p class="brand-desc">
+                            {{ brand.short_description|default:brand.tagline }}
+                        </p>
+                    {% endif %}
+
+                    {% if brand.website_url %}
+                        <a
+                            href="{{ brand.website_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="card-cta-link"
+                            aria-label="Découvrir {{ brand.name }} (nouvel onglet)"
+                        >
+                            <span>Découvrir</span>
+                            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <div class="empty-state-card" data-animate>
+                    <i class="bi bi-buildings empty-state-icon" aria-hidden="true"></i>
+                    <h3>Écosystème en expansion</h3>
+                    <p>Aucune marque ou activité n'est actuellement mise en avant.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     5. POURQUOI KESIRIS (CONFIANCE)
+========================================================== -->
+<section id="why-kesiris" class="section-block section-trust">
+    <div class="container">
+        <div class="section-header" data-animate>
+            <span class="section-eyebrow">Pourquoi Kesiris</span>
+            <h2 class="section-title">Une fondation pensée pour durer et scaler.</h2>
+            <p class="section-lead">
+                Conçue selon les standards internationaux tout en intégrant les usages réels du terrain africain.
+            </p>
+        </div>
+
+        <div class="trust-grid">
+            <article class="trust-card" data-animate style="--index: 0;">
+                <div class="trust-icon" aria-hidden="true">
+                    <i class="bi bi-globe-europe-africa"></i>
+                </div>
+                <h3 class="trust-title">Pensé pour l'Afrique</h3>
+                <p class="trust-desc">
+                    Intégration native Mobile Money (MoMo/OM), workflows WhatsApp et performances optimisées pour les faibles bandes passantes.
+                </p>
+            </article>
+
+            <article class="trust-card" data-animate style="--index: 1;">
+                <div class="trust-icon" aria-hidden="true">
+                    <i class="bi bi-diagram-3"></i>
+                </div>
+                <h3 class="trust-title">Infrastructure modulaire</h3>
+                <p class="trust-desc">
+                    Architecture microservices interconnectée et déploiement cloud scalable pour accompagner votre montée en charge.
+                </p>
+            </article>
+
+            <article class="trust-card" data-animate style="--index: 2;">
+                <div class="trust-icon" aria-hidden="true">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+                <h3 class="trust-title">Sécurité des données</h3>
+                <p class="trust-desc">
+                    Chiffrement moderne, accès centralisé SSO via compte.kesiris.com et hébergement conforme aux meilleures pratiques.
+                </p>
+            </article>
+
+            <article class="trust-card" data-animate style="--index: 3;">
+                <div class="trust-icon" aria-hidden="true">
+                    <i class="bi bi-headset"></i>
+                </div>
+                <h3 class="trust-title">Support réactif</h3>
+                <p class="trust-desc">
+                    Une équipe locale disponible et à l'écoute, avec un temps de réponse garanti inférieur à 24h.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     6. SECTION CTA FINALE
+========================================================== -->
+<section id="contact" class="cta-banner">
+    <div class="cta-parallax-bg" data-parallax aria-hidden="true"></div>
+
+    <div class="container cta-banner-inner" data-animate>
+        <span class="cta-eyebrow">Passez à l'action</span>
+        <h2 class="cta-title">Prêt à digitaliser votre activité ?</h2>
+        <p class="cta-subtitle">
+            Ouvrez votre accès unifié à l'écosystème Kesiris ou démarrez une conversation directe avec notre équipe.
+        </p>
+
+        <div class="cta-actions">
+            <a
+                href="https://compte.kesiris.com/signup"
+                class="btn-kesiris btn-kesiris--light btn-kesiris--lg"
+            >
+                <span>Créer mon compte</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+
+            {% if site_settings and site_settings.phone and whatsapp_phone %}
+                <a
+                    href="https://wa.me/{{ whatsapp_phone }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-kesiris btn-kesiris--cta-outline btn-kesiris--lg"
+                    aria-label="Discuter sur WhatsApp avec l'équipe Kesiris"
+                >
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    <span>Discuter sur WhatsApp</span>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endwith %}
 {% endblock %}

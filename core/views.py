@@ -1,19 +1,18 @@
 from django.shortcuts import render
 
-# Create your views here.
-
 from brands.models import Brand
-from services.models import Service
 from products.models import Product
+from services.models import Service
 
 
 def home(request):
+    """Page d'accueil portail de l'écosystème Kesiris."""
 
     featured_brands = (
         Brand.objects
         .filter(
             is_active=True,
-            is_featured=True
+            is_featured=True,
         )
         .select_related("category")
         .order_by("order", "name")
@@ -23,11 +22,11 @@ def home(request):
         Service.objects
         .filter(
             is_active=True,
-            is_featured=True
+            is_featured=True,
         )
         .select_related(
             "category",
-            "brand"
+            "brand",
         )
         .order_by("order", "name")
     )
@@ -36,29 +35,27 @@ def home(request):
         Product.objects
         .filter(
             is_active=True,
-            is_featured=True
+            is_featured=True,
         )
         .select_related(
             "category",
-            "brand"
+            "brand",
         )
         .order_by("order", "name")
     )
 
     context = {
-
-        "page_title": "Kesiris",
-
+        "page_title": "Kesiris — L'écosystème numérique pour les entreprises africaines",
         "featured_brands": featured_brands,
-
         "featured_services": featured_services,
-
         "featured_products": featured_products,
-
+        # Réutilise les querysets déjà évalués dans la page pour éviter les requêtes dupliquées dans le footer
+        "footer_products": featured_products,
+        "footer_services": featured_services,
     }
 
     return render(
         request,
         "core/home.html",
-        context
+        context,
     )

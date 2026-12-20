@@ -59,7 +59,7 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 # Coolify / reverse proxy
 #
-# Le proxy termine HTTPS puis transmet la requ�te
+# Le proxy termine HTTPS puis transmet la requête
 # au conteneur Django.
 #
 SECURE_PROXY_SSL_HEADER = (
@@ -76,7 +76,7 @@ SECURE_SSL_REDIRECT = (
     ).lower() == "true"
 )
 
-# Cookies securises
+# Cookies sécurisés
 SESSION_COOKIE_SECURE = (
     os.environ.get(
         "SESSION_COOKIE_SECURE",

@@ -1,6 +1,5 @@
 from django.contrib import admin
 
-# Register your models here.
 from .models import Product
 
 
@@ -10,6 +9,7 @@ class ProductAdmin(admin.ModelAdmin):
     list_display = (
         "name",
         "product_type",
+        "status",
         "brand",
         "category",
         "is_active",
@@ -19,6 +19,7 @@ class ProductAdmin(admin.ModelAdmin):
 
     list_filter = (
         "product_type",
+        "status",
         "is_active",
         "is_featured",
         "category",
@@ -42,21 +43,20 @@ class ProductAdmin(admin.ModelAdmin):
     )
 
     fieldsets = (
-
         (
-            "Informations generales",
+            "Informations générales",
             {
                 "fields": (
                     "name",
                     "slug",
                     "product_type",
+                    "status",
                     "brand",
                     "category",
                     "tagline",
                 )
-            }
+            },
         ),
-
         (
             "Contenu",
             {
@@ -64,19 +64,17 @@ class ProductAdmin(admin.ModelAdmin):
                     "short_description",
                     "description",
                 )
-            }
+            },
         ),
-
         (
-            "Medias",
+            "Médias",
             {
                 "fields": (
                     "logo",
                     "image",
                 )
-            }
+            },
         ),
-
         (
             "Prix",
             {
@@ -84,9 +82,8 @@ class ProductAdmin(admin.ModelAdmin):
                     "price",
                     "currency",
                 )
-            }
+            },
         ),
-
         (
             "Liens",
             {
@@ -95,9 +92,8 @@ class ProductAdmin(admin.ModelAdmin):
                     "cta_text",
                     "cta_url",
                 )
-            }
+            },
         ),
-
         (
             "Publication",
             {
@@ -106,9 +102,8 @@ class ProductAdmin(admin.ModelAdmin):
                     "is_featured",
                     "order",
                 )
-            }
+            },
         ),
-
         (
             "Dates",
             {
@@ -116,7 +111,7 @@ class ProductAdmin(admin.ModelAdmin):
                     "created_at",
                     "updated_at",
                 )
-            }
+            },
         ),
     )
 
